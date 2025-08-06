@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pymovie.uz - O'zbek tilida filmlar va animelar    ni onlayn tomosha qiling. Eng so'nggi va klassik animelar   , tezkor qidiruv va yuqori sifatli kontent.">
+    <meta name="keywords" content="O'zbek animelar  i, Uzbek tilida filmlar, onlayn animelar  , filmlar tomosha qilish, pymovie.uz">
+    <meta name="author" content="Pymovie Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags for Social Media -->
+    <meta property="og:title" content="Pymovie.uz - O'zbek tilida filmlar va animelar   ">
+    <meta property="og:description" content="Eng so'nggi animelar    va filmlarni O'zbek tilida tomosha qiling. Pymovie.uz bilan tezkor va qulay qidiruv!">
+    <meta property="og:image" content="https://envs.sh/ow8.jpg">
+    <meta property="og:url" content="https://pymovie.uz">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/W4yN2hbF/20240414-173741.png">
+
+    <title>Anilegenda.uz - O'zbek tilida anime va animelar  </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(ellipse at top, #1a0b2e 0%, #16213e 25%, #0f3460 50%, #16213e 75%, #1a0b2e 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 20, 147, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, rgba(0, 191, 255, 0.08) 0%, transparent 50%),
+                conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(138, 43, 226, 0.03) 90deg, transparent 180deg);
+            pointer-events: none;
+            z-index: 0;
+            animation: subtleShift 20s ease-in-out infinite;
+        }
+
+        @keyframes subtleShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            background: transparent;
+        }
+
+        /* Search Bar */
+        .search-section {
+            padding: 24px 20px;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(40px);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.12);
+            position: relative;
+        }
+
+        .search-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.3), transparent);
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            backdrop-filter: blur(25px);
+            padding: 0 60px 0 24px;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 2px 8px rgba(138, 43, 226, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+        }
+
+        .search-bar:focus {
+            border-color: rgba(138, 43, 226, 0.4);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(138, 43, 226, 0.12) 100%);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.3),
+                0 4px 16px rgba(138, 43, 226, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(138, 43, 226, 0.7);
+            font-size: 20px;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+
+        .search-bar:focus + .search-icon {
+            color: rgba(138, 43, 226, 0.9);
+        }
+
+        /* Content Area */
+        .content {
+            padding: 0 0 40px 0;
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+
+        .section-header {
+            padding: 0 20px 20px 20px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(138, 43, 226, 0.6), rgba(255, 20, 147, 0.3), rgba(0, 191, 255, 0.2));
+            border-radius: 1px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+            margin-left: 32px;
+        }
+
+        /* Movie Cards */
+        .movies-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 0 20px 10px 20px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .movies-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card {
+            min-width: 160px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(138, 43, 226, 0.04) 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.25),
+                0 4px 16px rgba(138, 43, 226, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .movie-card:active {
+            transform: scale(0.95) translateY(3px);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                0 12px 40px rgba(138, 43, 226, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        .movie-poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(138, 43, 226, 0.1) 0%, transparent 50%, rgba(255, 20, 147, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .movie-card:hover .movie-poster::before {
+            opacity: 1;
+        }
+
+        .movie-poster::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .movie-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 16px;
+            z-index: 2;
+        }
+
+        .movie-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .episode-count {
+            font-size: 12px;
+            color: rgba(138, 43, 226, 0.9);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 4px 8px;
+            border-radius: 12px;
+            width: fit-content;
+        }
+
+        .watch-btn {
+            width: 100%;
+            max-width: 140px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.9) 0%, rgba(255, 20, 147, 0.8) 100%);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 6px 20px rgba(138, 43, 226, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watch-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .watch-btn:hover::before {
+            left: 100%;
+        }
+
+        .watch-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                0 3px 12px rgba(138, 43, 226, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .movie-card-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Search Results */
+        .search-results {
+            padding: 20px;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(138, 43, 226, 0.05) 100%);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-result-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .search-result-item:hover::before {
+            left: 100%;
+        }
+
+        .search-result-item:active {
+            transform: scale(0.98);
+        }
+
+        .search-result-item:hover {
+            transform: translateX(8px);
+            box-shadow: 
+                0 12px 32px rgba(0, 0, 0, 0.3),
+                0 4px 16px rgba(138, 43, 226, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .search-result-poster {
+            width: 70px;
+            height: 90px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-result-info {
+            flex: 1;
+        }
+
+        .search-result-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .search-result-episodes {
+            font-size: 13px;
+            color: rgba(138, 43, 226, 0.8);
+            font-weight: 600;
+            background: rgba(138, 43, 226, 0.1);
+            padding: 4px 8px;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        /* 404 Page */
+        .error-404 {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .error-404.active {
+            display: block;
+        }
+
+        .error-404-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            color: rgba(138, 43, 226, 0.8);
+            filter: drop-shadow(0 4px 12px rgba(138, 43, 226, 0.3));
+        }
+
+        .error-404-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .error-404-message {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating orbs */
+        .floating-orb {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(138, 43, 226, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 12s infinite linear;
+            box-shadow: 
+                0 0 16px rgba(138, 43, 226, 0.8),
+                0 0 32px rgba(138, 43, 226, 0.4);
+            filter: blur(0.5px);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(20px) rotate(36deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(-5vh) translateX(120px) rotate(324deg) scale(1);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(150px) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced empty states */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.6;
+            filter: drop-shadow(0 4px 12px rgba(138, 43, 226, 0.2));
+        }
+
+        .empty-state-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .empty-state-message {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            max-width: 300px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .search-section {
+                padding: 20px 16px;
+            }
+            
+            .movie-card {
+                min-width: 140px;
+            }
+            
+            .movie-poster {
+                height: 180px;
+            }
+            
+            .movie-title {
+                font-size: 13px;
+            }
+            
+            .watch-btn {
+                max-width: 120px;
+                height: 36px;
+                font-size: 12px;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .section-header {
+                padding: 0 16px 16px 16px;
+            }
+            
+            .movies-scroll {
+                padding: 0 16px 10px 16px;
+                gap: 16px;
+            }
+            
+            .search-results {
+                padding: 16px;
+            }
+            
+            .search-result-item {
+                padding: 12px;
+                gap: 12px;
+            }
+            
+            .search-result-poster {
+                width: 60px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-bar {
+                height: 48px;
+                font-size: 15px;
+            }
+            
+            .movie-card {
+                min-width: 120px;
+            }
+            
+            .movie-poster {
+                height: 160px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Status Bar -->
+        <div class="status-bar"></div>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h1 style="display: none;">Anilegenda.uz - O'zbek tilida animelar    va filmlar</h1>
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Anime  qidiring..." id="searchInput" aria-label="animelar     va filmlarni qidirish">
+                <div class="search-icon">🔍</div>
+            </div>
+        </section>
+
+        <!-- Search Results -->
+        <section class="search-results" id="searchResults">
+            <!-- Search results will be populated here -->
+        </section>
+
+        <!-- Content -->
+        <main class="content" id="mainContent">
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: text-bottom;">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" fill="rgba(255, 107, 129, 1)"/>
+                        </svg>
+                        Eng so'nggi animelar    
+                    </h2>
+                    <div class="section-subtitle">Yangi qo'shilgan animelar </div>
+                </div>
+                <div class="movies-scroll" id="latest-serials">
+                    <!-- Serials will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: text-bottom;">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="rgba(255, 214, 0, 1)"/>
+                        </svg>
+                        Klassik animelar    
+                    </h2>
+                    <div class="section-subtitle">Eng muhim va eski animelar    </div>
+                </div>
+                <div class="movies-scroll" id="oldest-serials">
+                    <!-- Serials will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="display: inline-block; vertical-align: text-bottom;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="rgba(52, 199, 89, 1)"/>
+                        </svg>
+                        Tasodifiy tanlovlar
+                    </h2>
+                    <div class="section-subtitle">Yangi animelarni kashf eting</div>
+                </div>
+                <div class="movies-scroll" id="random-serials">
+                    <!-- Serials will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 404 Error Page -->
+        <section class="error-404" id="error404">
+            <div class="error-404-icon">⚠️</div>
+            <h2 class="error-404-title">Sahifa topilmadi</h2>
+            <div class="error-404-message">Siz qidirayotgan sahifa mavjud emas. Yuqoridagi qidiruv paneli orqali animelar   ni qidiring.</div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="tab-bar">
+        <div class="powered-by">Powered by Pyfot</div>
+    </footer>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Pymovie.uz",
+        "url": "https://pymovie.uz",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://pymovie.uz/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        },
+        "description": "Pymovie.uz - O'zbek tilida filmlar va animelar  ni onlayn tomosha qilish uchun eng yaxshi platforma.",
+        "inLanguage": "uz"
+    }
+    </script>
+
+    <script>
+        // Ma'lumotlarni backenddan olish
+        async function fetchSerials(category) {
+            try {
+                const response = await fetch(`/api/serials/${category}`);
+                if (!response.ok) throw new Error(`Failed to fetch ${category} serials: ${response.status}`);
+                const serials = await response.json();
+                if (serials.error) throw new Error(serials.error);
+                return serials;
+            } catch (error) {
+                console.error(`Error fetching ${category} serials:`, error);
+                return [];
+            }
+        }
+
+        // Serial nomini 40 harfdan kesish
+        function truncateTitle(title) {
+            return title.length > 40 ? title.substring(0, 40) + '...' : title;
+        }
+
+        // Serial kartasini yaratish
+        function createSerialCard(serial) {
+            const truncatedTitle = truncateTitle(serial.title);
+            const episodes = serial.episodes || 'No episodes';
+            return `
+                <div class="movie-card-container">
+                    <a href="/serial/${serial.id}" class="movie-card" onclick="playSerial(${serial.id}, '${truncatedTitle}'); return false;">
+                        <div class="movie-poster" style="background-image: url('${serial.poster}')" alt="${truncatedTitle} posteri">
+                            <div class="movie-overlay">
+                                <div class="movie-title">${truncatedTitle}</div>
+                                <div class="episode-count">
+                                    <span>🎞️</span>
+                                    ${episodes}
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <button class="watch-btn" onclick="event.stopPropagation(); playSerial(${serial.id}, '${truncatedTitle}')">
+                        ▶ Tomosha qilish
+                    </button>
+                </div>
+            `;
+        }
+
+        // animelar ni sahifaga joylashtirish
+        async function populateSerials() {
+            const latestSerials = await fetchSerials('latest');
+            const oldestSerials = await fetchSerials('oldest');
+            const randomSerials = await fetchSerials('random');
+
+            document.getElementById('latest-serials').innerHTML = 
+                latestSerials.map(createSerialCard).join('');
+            document.getElementById('oldest-serials').innerHTML = 
+                oldestSerials.map(createSerialCard).join('');
+            document.getElementById('random-serials').innerHTML = 
+                randomSerials.map(createSerialCard).join('');
+        }
+
+        // Serialni ijro etish
+        async function playSerial(id, title) {
+            console.log(`Attempting to play serial: ID=${id}, Title=${title}`);
+            navigator.vibrate && navigator.vibrate(50);
+            
+            const activeElement = event.target;
+            activeElement.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                activeElement.style.transform = 'scale(1)';
+            }, 150);
+
+            try {
+                const response = await fetch('/api/play', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: Number(id) })
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`Failed to play serial: ${response.status} - ${errorData.error || 'Unknown error'}`);
+                }
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                
+                console.log(`Navigating to link: ${data.link}`);
+                window.location.href = data.link;
+            } catch (error) {
+                console.error('Error playing serial:', error);
+                alert(`Error playing ${title}: ${error.message}`);
+            }
+        }
+
+        // Qidiruv funksiyasi
+        async function searchSerials(query) {
+            const searchResults = document.getElementById('searchResults');
+            const mainContent = document.getElementById('mainContent');
+            const error404 = document.getElementById('error404');
+
+            if (query.trim() === '') {
+                searchResults.classList.remove('active');
+                mainContent.style.display = 'block';
+                error404.classList.remove('active');
+                searchResults.innerHTML = '';
+                console.log('Empty query: Showing main content');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/serials/search?query=${encodeURIComponent(query)}`);
+                if (!response.ok) throw new Error(`Search failed: ${response.status}`);
+                const results = await response.json();
+                if (results.error) throw new Error(results.error);
+
+                mainContent.style.display = 'none';
+                searchResults.classList.add('active');
+                error404.classList.remove('active');
+
+                if (results.length === 0) {
+                    searchResults.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <h2 class="empty-state-title">Hech narsa topilmadi</h2>
+                            <div class="empty-state-message">Boshqa serialni qidirib ko'ring yoki so'zni to'g'ri yozing</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                searchResults.innerHTML = results.map(serial => `
+                    <a href="/serial/${serial.id}" class="search-result-item" onclick="playSerial(${serial.id}, '${truncateTitle(serial.title)}'); return false;">
+                        <div class="search-result-poster" style="background-image: url('${serial.poster}')" alt="${truncateTitle(serial.title)} posteri"></div>
+                        <div class="search-result-info">
+                            <div class="search-result-title">${truncateTitle(serial.title)}</div>
+                            <div class="search-result-episodes">🎞️ ${serial.episodes || 'No episodes'}</div>
+                        </div>
+                    </a>
+                `).join('');
+            } catch (error) {
+                console.error('Error searching serials:', error);
+                searchResults.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <h2 class="empty-state-title">Qidiruvda xato</h2>
+                        <div class="empty-state-message">Iltimos, keyinroq qayta urinib ko'ring: ${error.message}</div>
+                    </div>
+                `;
+                searchResults.classList.add('active');
+                mainContent.style.display = 'none';
+                error404.classList.remove('active');
+            }
+        }
+
+        // Floating orbs yaratish
+        function createFloatingOrbs() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const orb = document.createElement('div');
+                    orb.className = 'floating-orb';
+                    orb.style.left = Math.random() * window.innerWidth + 'px';
+                    orb.style.animationDelay = Math.random() * 12 + 's';
+                    orb.style.animationDuration = (8 + Math.random() * 8) + 's';
+                    document.body.appendChild(orb);
+                    
+                    setTimeout(() => {
+                        orb.remove();
+                    }, 12000);
+                }, i * 1500);
+            }
+        }
+
+        // Ilovani ishga tushirish
+        document.addEventListener('DOMContentLoaded', () => {
+            const show404 = {{ show_404 | default(false) | tojson | safe }};
+            const mainContent = document.getElementById('mainContent');
+            const searchResults = document.getElementById('searchResults');
+            const error404 = document.getElementById('error404');
+
+            if (show404) {
+                mainContent.style.display = 'none';
+                searchResults.classList.remove('active');
+                error404.classList.add('active');
+            } else {
+                populateSerials();
+            }
+
+            createFloatingOrbs();
+            setInterval(createFloatingOrbs, 8000);
+            
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                searchSerials(e.target.value);
+            });
+        });
+
+        // Touch interactions for smooth scrolling
+        document.querySelectorAll('.movies-scroll').forEach(container => {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            container.addEventListener('touchstart', (e) => {
+                isDown = true;
+                startX = e.touches[0].pageX - container.offsetLeft;
+                scrollLeft = container.scrollLeft;
+                container.style.scrollBehavior = 'auto';
+            });
+
+            container.addEventListener('touchend', () => {
+                isDown = false;
+                container.style.scrollBehavior = 'smooth';
+            });
+
+            container.addEventListener('touchmove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.touches[0].pageX - container.offsetLeft;
+                const walk = (x - startX) * 2;
+                container.scrollLeft = scrollLeft - walk;
+            });
+        });
+    </script>
+</body>
+</html>
